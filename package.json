@@ -1,0 +1,39 @@
+{
+  "name": "peoplecore",
+  "version": "1.0.0",
+  "private": true,
+  "description": "PeopleCore Enterprise HRMS Platform - Orion LMS Project 07",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:api": "npm --workspace=@peoplecore/api run dev",
+    "dev:web": "npm --workspace=@peoplecore/web run dev",
+    "dev:worker": "npm --workspace=@peoplecore/worker run dev",
+    "build": "npm --workspace=@peoplecore/shared run build && npm --workspace=@peoplecore/api run build && npm --workspace=@peoplecore/worker run build && npm --workspace=@peoplecore/web run build",
+    "test": "npm --workspace=@peoplecore/api run test && npm --workspace=@peoplecore/worker run test && npm --workspace=@peoplecore/web run test",
+    "test:e2e": "playwright test",
+    "prisma:generate": "npx prisma generate --schema=prisma/schema.prisma",
+    "prisma:migrate": "npx prisma migrate dev --schema=prisma/schema.prisma",
+    "prisma:migrate:deploy": "npx prisma migrate deploy --schema=prisma/schema.prisma",
+    "prisma:seed": "npx tsx prisma/seed.ts"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.4.1",
+    "bcryptjs": "^2.4.3"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.3",
+    "@electric-sql/pglite-socket": "^0.3.4",
+    "@playwright/test": "^1.50.1",
+    "@types/bcryptjs": "^2.4.6",
+    "@types/node": "^22.13.4",
+    "prisma": "^6.4.1",
+    "tsx": "^4.19.3",
+    "typescript": "^5.7.3"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
